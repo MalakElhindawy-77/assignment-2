@@ -1,6 +1,10 @@
 const console = require('node:console');
 const { log } = require('node:console');
 const path = require('node:path');
+const fs = require('node:fs');
+const EventEmitter = require("node:events")
+const os = require("node:os");
+
 
 function Question1(){
     console.log({__dirname} ,{__filename} );
@@ -51,3 +55,97 @@ function Question7(...components){
 }
 console.log("-------------------7---------------------------");
 Question7("src", "components" , "App.js");
+
+
+function Question8(relativePath){
+    console.log(path.resolve(relativePath));
+}
+console.log("------------------8-------------------");
+Question8('./main.js');
+
+function Question9(...paths){
+    console.log(path.join(...paths));
+}
+console.log("--------------------------9-------------------------");
+Question9("/folder1" , "/folderInner/file.txt")
+
+
+function Question10(){   
+
+     const testFile = "test_Q10.txt";
+    fs.writeFileSync(testFile,"----test----Q10")
+
+    const testFilePath = path.resolve("./test_Q10.txt")
+    fs.unlink(testFilePath, (err) => {
+        if (err) throw err;
+        console.log("Q10 file deleted ");
+        
+    })
+
+}
+
+Question10();
+
+
+
+function Question11(){
+        const testFile = "test_Q11.txt";
+    fs.writeFileSync(testFile,"----test----Q11")
+    console.log("Q11 file created");
+    
+}
+console.log("--------------Q11-----------------------");
+Question11();
+
+// --------------------Q12---------------------------------
+const emitter = new EventEmitter();
+emitter.on("start" , () => {
+    console.log("welcome Event triggered Q12-------");
+})
+
+emitter.emit("start");
+
+//-------------------------------Q13------------------------
+
+
+emitter.on("newLogIn", (name) => {console.log('user logged In: ' , name, "----Q13------");
+})
+emitter.emit("newLogIn" , "Ahmed");
+
+// -------------------------Q14-------------------------------
+
+function Question14(filePath){
+   const content = fs.readFileSync(filePath,"utf8");
+   console.log(content);
+} 
+console.log("------------------Q14------------");
+Question14('./test_Q14.txt');
+
+//---------------------Q15-----------------------
+function Question15(filePath,data){
+    fs.writeFile(filePath,data,(err)=>{
+        if (err) throw err;
+        console.log("file overwritten succsfully " , " ---------Q15--------");
+    })
+}
+Question15("./async.txt", "Async save");
+
+
+
+// //------------------Q16------------------------
+// function Question16(filePath){
+//    console.log( fs.existsSync(filePath));
+// }
+// console.log("-------------Q16-------------");
+// Question16("./test_Q11.txt");
+
+   
+// //-------------------------Q17-----------------------
+// function Question17(){
+//     console.log(os.arch() , os.platform());
+    
+// }
+// console.log("------------Q17------------");
+
+// Question17();
+
