@@ -132,20 +132,20 @@ Question15("./async.txt", "Async save");
 
 
 
-// //------------------Q16------------------------
-// function Question16(filePath){
-//    console.log( fs.existsSync(filePath));
-// }
-// console.log("-------------Q16-------------");
-// Question16("./test_Q11.txt");
+//------------------Q16------------------------
+function Question16(filePath){
+   console.log( fs.existsSync(filePath));
+}
+console.log("-------------Q16-------------");
+Question16("./test_Q11.txt");
 
    
-// //-------------------------Q17-----------------------
-// function Question17(){
-//     console.log(os.arch() , os.platform());
+//-------------------------Q17-----------------------
+function Question17(){
+    console.log(os.arch() , os.platform());
     
-// }
-// console.log("------------Q17------------");
+}
+console.log("------------Q17------------");
 
-// Question17();
+Question17();
 
